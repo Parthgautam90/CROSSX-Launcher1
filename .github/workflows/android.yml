@@ -26,7 +26,9 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
       - name: Install Android SDK packages
         run: |
@@ -41,7 +43,7 @@ jobs:
         working-directory: CROSSX-Launcher-v1-FIXED
         run: gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload CROSSX APK
         uses: actions/upload-artifact@v4
         with:
           name: CROSSX-Launcher-APK
