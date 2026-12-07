@@ -7,8 +7,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build CROSSX APK
     runs-on: ubuntu-latest
 
     steps:
@@ -21,18 +25,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-    - name: Install Android SDK packages
-  run: |
-    $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
-    $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Configure Android SDK
-        run: echo "sdk.dir=$ANDROID_HOME" > CROSSX-Launcher-v1-FIXED/local.properties
 
       - name: Build CROSSX APK
         working-directory: CROSSX-Launcher-v1-FIXED
@@ -45,4 +48,3 @@ jobs:
           path: CROSSX-Launcher-v1-FIXED/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 7
-
