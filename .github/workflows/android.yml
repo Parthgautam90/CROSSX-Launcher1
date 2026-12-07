@@ -41,7 +41,7 @@ jobs:
 
       - name: Build CROSSX APK
         working-directory: CROSSX-Launcher-v1-FIXED
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug --stacktrace --info
 
       - name: Upload CROSSX APK
         uses: actions/upload-artifact@v4
