@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Java 17
@@ -28,27 +28,32 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install SDK packages
+      - name: Install Android SDK
         run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Check project files
-        working-directory: CROSSX-Launcher-v1-FIXED
+      - name: Verify project
         run: |
-          ls -la
-          ls -la app
+          echo "Checking project..."
+          find . -name settings.gradle.kts
+          find . -name app
 
       - name: Build CROSSX APK
-        working-directory: CROSSX-Launcher-v1-FIXED
         run: |
-          gradle --no-daemon assembleDebug --stacktrace --info
+          PROJECT_DIR="CROSSX-Launcher-v1-FIXED"
+          echo "Project directory: $PROJECT_DIR"
+          test -f "$PROJECT_DIR/settings.gradle.kts"
+          test -f "$PROJECT_DIR/app/build.gradle.kts"
+          cd "$PROJECT_DIR"
+          gradle --no-daemon :app:assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Upload CROSSX APK
         uses: actions/upload-artifact@v4
         with:
           name: CROSSX-Launcher-APK
